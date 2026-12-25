@@ -225,14 +225,20 @@ describe('PlaygroundPreview', () => {
 
 describe('preview paths', () => {
   it('maps between app paths and session urls', () => {
+    const bareSessionUrl = previewUrl.replace(/\/$/, '');
     expect(toUrl(previewUrl, '/team/acme?x=1#top')).toBe(`${previewUrl}team/acme?x=1#top`);
     expect(toUrl(previewUrl, '/')).toBe(previewUrl);
     expect(toPath(previewUrl, `http://localhost:3000${previewUrl}team/acme?x=1#top`)).toBe('/team/acme?x=1#top');
     expect(toPath(previewUrl, `http://localhost:3000${previewUrl}`)).toBe('/');
+    expect(toPath(previewUrl, `http://localhost:3000${bareSessionUrl}`)).toBe('/');
+    expect(toPath(previewUrl, `http://localhost:3000${bareSessionUrl}?x=1#top`)).toBe('/?x=1#top');
   });
 
   it('has no path for a document outside the session', () => {
+    const bareSessionUrl = previewUrl.replace(/\/$/, '');
     expect(toPath(previewUrl, 'http://localhost:3000/sandbox/sui-playground-v1/other/')).toBeUndefined();
+    expect(toPath(previewUrl, `http://localhost:3000${bareSessionUrl}def`)).toBeUndefined();
+    expect(toPath(bareSessionUrl, `http://localhost:3000${bareSessionUrl}def`)).toBeUndefined();
     expect(toPath(previewUrl, `https://elsewhere.test${previewUrl}`)).toBeUndefined();
   });
 });
