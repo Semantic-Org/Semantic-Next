@@ -207,8 +207,16 @@ export const toUrl = (previewUrl, path) => `${previewUrl}${path.replace(/^\//, '
 export const toPath = (previewUrl, href) => {
   const url = new URL(href);
   const base = new URL(previewUrl, location.href);
-  if (url.origin !== base.origin || !url.pathname.startsWith(base.pathname)) {
+  if (url.origin !== base.origin) {
     return undefined;
   }
-  return `/${url.pathname.slice(base.pathname.length)}${url.search}${url.hash}`;
+  const bareBase = base.pathname.replace(/\/$/, '');
+  if (url.pathname === bareBase) {
+    return `/${url.search}${url.hash}`;
+  }
+  const slashBase = bareBase ? `${bareBase}/` : '/';
+  if (!url.pathname.startsWith(slashBase)) {
+    return undefined;
+  }
+  return `/${url.pathname.slice(slashBase.length)}${url.search}${url.hash}`;
 };
