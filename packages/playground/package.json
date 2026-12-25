@@ -1,6 +1,6 @@
 {
   "name": "@semantic-ui/playground",
-  "version": "0.18.0",
+  "version": "0.18.1",
   "type": "module",
   "title": "Semantic UI Playground",
   "description": "Sandbox engine for live code examples — project model, tooling worker, serving layer, and editor adapter",
